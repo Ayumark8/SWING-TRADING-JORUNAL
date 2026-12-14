@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swing Trading Journal</title>
+<style>
+:root{--bg:#0d121b;--panel:#151e2b;--panel2:#1b2736;--line:#2b394b;--text:#edf1f6;--muted:#9aa8b8;--gold:#c5a059;--gold2:#e0c17f;--green:#39b980;--red:#e16b70;--blue:#7da7d9;--shadow:0 12px 32px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#0a1019;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{padding:4px 10px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:18px;margin-bottom:13px}.brand h1{font-size:16px;letter-spacing:.09em;margin:0}.brand p{color:var(--muted);font-size:11px;letter-spacing:.16em;margin:4px 0}.nav-label{color:#657487;font-size:10px;letter-spacing:.17em;padding:0 12px;margin-bottom:7px}.nav button{width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:11px 12px;border-radius:8px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1b2736;color:var(--gold2)}.nav .ico{width:18px;text-align:center;color:var(--gold)}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px 0;color:#718095;font-size:11px}
+main{min-width:0;padding:30px clamp(18px,4vw,54px) 60px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.topbar h2{font-size:25px;font-weight:600;margin:4px 0 0;letter-spacing:-.03em}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 14px;border-radius:7px;font-weight:600;font-size:12px}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn.primary{background:var(--gold);border-color:var(--gold);color:#16130d}.btn.primary:hover{background:var(--gold2)}.btn.danger{color:var(--red)}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.stat-value{font-size:27px;font-weight:650;margin:8px 0 2px;letter-spacing:-.04em}.stat-note{font-size:11px;color:#78899d}.gold{color:var(--gold2)}.green{color:var(--green)}.red{color:var(--red)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h3{font-size:15px;margin:0;font-weight:600}.section-head span{font-size:11px;color:var(--muted)}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th{text-align:left;color:#8292a5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:12px;border-bottom:1px solid var(--line)}.table td{padding:13px 12px;border-bottom:1px solid #263344;font-size:12px}.table tr:last-child td{border-bottom:0}.table tbody tr:hover{background:#ffffff06}.pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.04em}.pill.buy,.pill.tp{background:#153b31;color:#6bd3a6}.pill.sell,.pill.sl{background:#48272b;color:#f08c91}.pill.be{background:#3b3422;color:#e4c57c}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:9px}.empty strong{display:block;color:var(--text);margin-bottom:5px}
+.form-intro{background:linear-gradient(110deg,#1c2938,#17212e);border:1px solid #344255;border-radius:10px;padding:18px 20px;margin-bottom:18px}.form-intro strong{color:var(--gold2);font-size:13px}.form-intro p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.form-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:14px 0;overflow:hidden}.form-section summary{list-style:none;cursor:pointer;padding:16px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent}.form-section[open] summary{border-bottom-color:var(--line)}.form-section summary::-webkit-details-marker{display:none}.form-section summary b{font-size:13px;font-weight:650}.form-section summary small{color:var(--muted);font-size:11px;margin-left:10px}.form-section summary:after{content:"＋";color:var(--gold);font-size:18px}.form-section[open] summary:after{content:"−"}.section-body{padding:18px 19px 20px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field{min-width:0}.field.wide{grid-column:1/-1}.field.half{grid-column:span 2}label{display:block;color:#aab6c4;font-size:11px;font-weight:600;margin:0 0 7px;letter-spacing:.02em}.req{color:var(--gold)}input,select,textarea{width:100%;background:#0e1621;border:1px solid #344255;border-radius:6px;color:var(--text);padding:10px 11px;outline:none;font-size:12px}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a05920}textarea{min-height:100px;resize:vertical;line-height:1.6}input[type=file]{padding:8px}input[type=file]::file-selector-button{background:#283749;color:var(--gold2);border:0;border-radius:4px;padding:6px 9px;margin-right:10px;cursor:pointer;font-size:11px}.hint{font-size:10px;color:#718197;margin-top:5px}.auto-box{background:#111b28;border:1px solid #29384a;padding:10px 12px;border-radius:6px;color:var(--gold2);font-size:12px;min-height:37px}.tf-block{border:1px solid #2c3b4e;border-radius:8px;padding:14px;margin:12px 0}.tf-title{color:var(--gold2);font-size:12px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}.tf-title em{font-style:normal;color:#75869a;font-size:10px;font-weight:400}.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.preview{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#0c131d}.preview img{width:100%;height:95px;object-fit:cover;display:block}.preview span{display:block;padding:6px 8px;font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.emotion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.emotion-grid textarea{min-height:78px}
+.form-footer{display:flex;justify-content:flex-end;gap:10px;padding:18px 0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.filters input,.filters select{max-width:190px}.journal-detail{display:none;margin-top:16px}.journal-detail.open{display:block}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.detail-content{white-space:pre-wrap;color:#c5cfda;font-size:12px;line-height:1.7}.detail-images{display:flex;gap:10px;flex-wrap:wrap}.detail-images img{width:180px;height:125px;object-fit:cover;border-radius:7px;border:1px solid var(--line);cursor:pointer}
+.chart-placeholder{height:180px;display:flex;align-items:end;gap:8px;padding:15px 8px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#c5a059,#8e713e);border-radius:4px 4px 0 0;min-width:8px;opacity:.8}.month-list{display:flex;gap:8px;flex-wrap:wrap}.month-list span{background:#202d3d;padding:7px 10px;border-radius:6px;color:#c2ccd7;font-size:11px}
+.toast{position:fixed;right:22px;bottom:22px;background:#1b302a;border:1px solid #34775d;color:#9ce0bf;padding:12px 16px;border-radius:8px;box-shadow:var(--shadow);display:none;z-index:20;font-size:12px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:14px 16px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;padding:0}.brand-mark{margin:0}.brand p{display:none}.nav{display:flex;overflow:auto}.nav-label,.sidebar-foot{display:none}.nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:20px}}
+@media(max-width:620px){.fields{grid-template-columns:1fr}.field.half{grid-column:1}.emotion-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">ST</div><div><h1>SWING TRADING</h1><p>JOURNAL & PERFORMANCE</p></div></div>
+ <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+  <button data-page="new"><span class="ico">＋</span>New Journal</button>
+  <button data-page="history"><span class="ico">▤</span>Journal History</button>
+  <button data-page="analytics"><span class="ico">◫</span>Analytics</button>
+ </nav></div>
+ <div class="sidebar-foot">PERSONAL TRADING WORKSPACE<br><span style="color:var(--gold)">●</span> Local journal storage enabled</div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="eyebrow">TRADING WORKSPACE / <span id="crumb">OVERVIEW</span></div><h2 id="pageTitle">Trading Overview</h2></div><div class="top-actions"><button class="btn" id="exportBtn">Export Backup</button><button class="btn primary" id="newTop">＋ New Journal</button></div></header>
+
+ <section class="page active" id="dashboard">
+  <div class="grid stats">
+   <div class="card"><div class="stat-label">Total Trades</div><div class="stat-value" id="statTrades">0</div><div class="stat-note">Recorded journal entries</div></div>
+   <div class="card"><div class="stat-label">Win Rate</div><div class="stat-value gold" id="statWin">—</div><div class="stat-note">TP ÷ closed trades</div></div>
+   <div class="card"><div class="stat-label">Take Profit</div><div class="stat-value green" id="statTP">0</div><div class="stat-note">Winning outcomes</div></div>
+   <div class="card"><div class="stat-label">Stop Loss</div><div class="stat-value red" id="statSL">0</div><div class="stat-note">Losing outcomes</div></div>
+  </div>
+  <div class="section-head"><h3>Recent Journals</h3><span>Latest recorded trades</span></div>
+  <div class="card table-wrap" id="recentWrap"></div>
+  <div class="section-head"><h3>Journal Activity</h3><span>Entries by month</span></div>
+  <div class="card"><div class="month-list" id="monthList"><span>No activity yet</span></div></div>
+ </section>
+
+ <section class="page" id="new">
+  <div class="form-intro"><strong>TRADE JOURNAL ENTRY</strong><p>Record the full context of your setup, execution, outcome and psychology. Fields marked with * are required.</p></div>
+  <form id="journalForm">
+   <input type="hidden" id="editId">
+   <details class="form-section" open><summary><div><b>01 · Basic Trade Information</b><small>Date, pair, direction and entry details</small></div></summary><div class="section-body"><div class="fields">
+    <div class="field"><label>Trade Date <span class="req">*</span></label><input type="date" id="tradeDate" required></div>
+    <div class="field"><label>Month</label><div class="auto-box" id="monthAuto">Automatically detected</div></div>
+    <div class="field"><label>Week of Month</label><div class="auto-box" id="weekAuto">Automatically detected</div></div>
+    <div class="field"><label>Currency Pair <span class="req">*</span></label><select id="pair" required><option value="">Select pair</option></select></div>
+    <div class="field"><label>Trade Direction <span class="req">*</span></label><select id="direction" required><option value="">Select direction</option><option>BUY</option><option>SELL</option></select></div>
+    <div class="field"><label>Entry Session <span class="req">*</span></label><select id="session" required><option value="">Select session</option><option>Asian</option><option>Pre London</option><option>London</option><option>Pre New York</option><option>New York</option></select></div>
+    <div class="field"><label>Entry Candle / Pattern</label><select id="candle"><option value="">Select pattern</option></select></div>
+    <div class="field"><label>Entry Confirmation Timeframe</label><select id="entryTf"><option value="">Select timeframe</option><option>4H</option><option>2H</option><option>1H</option></select></div>
+    <div class="field"><label>Risk : Reward</label><input id="rr" placeholder="e.g. 1:3 or 1:4"></div>
+   </div></div></details>
+
+   <details class="form-section" open><summary><div><b>02 · Market Structure Analysis</b><small>Write analysis and attach chart screenshots</small></div></summary><div class="section-body" id="structureFields"></div></details>
+
+   <details class="form-section" open><summary><div><b>03 · Entry Confirmation</b><small>Why this trade was taken</small></div></summary><div class="section-body"><div class="fields">
+    <div class="field wide"><label>Entry Confirmation Notes</label><textarea id="entryNotes" placeholder="Explain the AOI, confirmation, price action and execution rationale..."></textarea></div>
+    <div class="field wide"><label>Entry Confirmation Screenshot</label><input type="file" id="entryImages" accept="image/*" multiple><div class="hint">You can attach more than one chart image.</div><div class="preview-grid" id="entryPreview"></div></div>
+   </div></div></details>
+
+   <details class="form-section" open><summary><div><b>04 · Trade Outcome</b><small>Record the final result</small></div></summary><div class="section-body"><div class="fields">
+    <div class="field"><label>Trade Result <span class="req">*</span></label><select id="result" required><option value="">Select result</option><option>TP</option><option>SL</option><option>Breakeven</option></select></div>
+    <div class="field"><label>Actual R (optional)</label><input id="actualR" type="number" step="0.01" placeholder="e.g. 3 or -1"></div>
+    <div class="field"><label>Exit Date (optional)</label><input id="exitDate" type="date"></div>
+   </div></div></details>
+
+   <details class="form-section" open><summary><div><b>05 · Learning & Mistakes</b><small>Post-trade review</small></div></summary><div class="section-body"><div class="fields">
+    <div class="field half"><label>Learning from this trade</label><textarea id="learning" placeholder="What did this trade teach you?"></textarea></div>
+    <div class="field half"><label>Mistakes (if any)</label><textarea id="mistakes" placeholder="Record execution or analysis mistakes. Leave blank if none."></textarea></div>
+   </div></div></details>
+
+   <details class="form-section" open><summary><div><b>06 · Trading Psychology</b><small>Emotions at each stage of the trade</small></div></summary><div class="section-body"><div class="emotion-grid">
+    <div class="field"><label>Before Trade</label><textarea id="emotionBefore" placeholder="How did you feel before the trade?"></textarea></div>
+    <div class="field"><label>During Entry</label><textarea id="emotionEntry" placeholder="How did you feel while entering?"></textarea></div>
+    <div class="field"><label>During Running Trade</label><textarea id="emotionDuring" placeholder="How did you feel while the trade was open?"></textarea></div>
+    <div class="field"><label>After Exit</label><textarea id="emotionAfter" placeholder="How did you feel after closing the trade?"></textarea></div>
+   </div></div></details>
+   <div class="form-footer"><button type="button" class="btn" id="resetForm">Clear Form</button><button type="submit" class="btn primary">Save Journal Entry</button></div>
+  </form>
+ </section>
+
+ <section class="page" id="history">
+  <div class="filters"><input id="searchText" placeholder="Search pair or notes..."><select id="filterPair"><option value="">All pairs</option></select><select id="filterResult"><option value="">All results</option><option>TP</option><option>SL</option><option>Breakeven</option></select><select id="filterMonth"><option value="">All months</option></select></div>
+  <div class="card table-wrap" id="historyWrap"></div><div class="journal-detail card" id="journalDetail"></div>
+ </section>
+
+ <section class="page" id="analytics">
+  <div class="grid stats">
+   <div class="card"><div class="stat-label">Closed Trades</div><div class="stat-value" id="aClosed">0</div></div>
+   <div class="card"><div class="stat-label">Breakeven</div><div class="stat-value gold" id="aBE">0</div></div>
+   <div class="card"><div class="stat-label">Net R (recorded)</div><div class="stat-value" id="aNet">0.00R</div></div>
+   <div class="card"><div class="stat-label">Average Planned RR</div><div class="stat-value" id="aRR">—</div></div>
+  </div>
+  <div class="card"><div class="section-head" style="margin-top:0"><h3>Results Breakdown</h3><span>Based on saved journal outcomes</span></div><div id="resultBreakdown" class="month-list"></div><p class="hint">Net R uses the optional Actual R field. It is not inferred from the planned risk-to-reward ratio.</p></div>
+ </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const pairs=['AUDCAD','AUDCHF','AUDJPY','AUDNZD','AUDUSD','CADCHF','CADJPY','CHFJPY','EURAUD','EURCAD','EURCHF','EURGBP','EURJPY','EURNZD','EURUSD','GBPAUD','GBPCAD','GBPCHF','GBPJPY','GBPNZD','GBPUSD','NZDCAD','NZDCHF','NZDJPY','NZDUSD','USDCAD','USDCHF','USDJPY'];
+const patterns=['Bullish Engulfing','Bearish Engulfing','Hammer','Inverted Hammer','Shooting Star','Hanging Man','Morning Star','Evening Star','Bullish Harami','Bearish Harami','Doji','Pin Bar','Marubozu','Tweezer Top','Tweezer Bottom','Three White Soldiers','Three Black Crows','Inside Bar','Outside Bar','Other'];
+const tfs=['Weekly','Daily','4H','2H','1H'];
+let journals=load(), currentImages={}, retainedImages={};
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem('stj_journals')||'[]')}catch(e){return []}}
+function persist(){try{localStorage.setItem('stj_journals',JSON.stringify(journals));return true}catch(e){toast('Storage limit reached. Export a backup and reduce image size.');return false}}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fillSelect(id,arr){$(id).innerHTML+=[...arr].map(x=>`<option>${x}</option>`).join('')}
+fillSelect('pair',pairs);fillSelect('filterPair',pairs);fillSelect('candle',patterns);
+$('structureFields').innerHTML=tfs.map(tf=>`<div class="tf-block"><div class="tf-title">${tf} TIMEFRAME ${['2H','1H'].includes(tf)?'<em>OPTIONAL</em>':''}</div><div class="fields"><div class="field wide"><label>${tf} Structure Analysis</label><textarea id="analysis${tf}" placeholder="Describe ${tf} market structure, trend, HH/HL or LH/LL, key levels and bias..."></textarea></div><div class="field wide"><label>${tf} Chart Screenshot(s)</label><input type="file" id="images${tf}" accept="image/*" multiple><div class="preview-grid" id="preview${tf}"></div></div></div></div>`).join('');
+function weekOfMonth(date){return Math.ceil(date.getDate()/7)}
+function updateDate(){if(!$('tradeDate').value)return;let d=new Date($('tradeDate').value+'T12:00:00');$('monthAuto').textContent=d.toLocaleString('en-US',{month:'long',year:'numeric'});$('weekAuto').textContent=['1st','2nd','3rd','4th','5th'][weekOfMonth(d)-1]+' week'}
+$('tradeDate').addEventListener('change',updateDate);
+function setPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({dashboard:'Trading Overview',new:'New Trade Journal',history:'Journal History',analytics:'Performance Analytics'})[p];$('crumb').textContent=p.toUpperCase();if(p==='dashboard')renderDashboard();if(p==='history')renderHistory();if(p==='analytics')renderAnalytics();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));$('newTop').onclick=()=>newJournal();function newJournal(){clearForm();$('tradeDate').value=new Date().toISOString().slice(0,10);updateDate();setPage('new')}
+function clearForm(){ $('journalForm').reset();$('editId').value='';currentImages={};retainedImages={};tfs.forEach(tf=>renderPreview(tf));renderPreview('entry');$('monthAuto').textContent='Automatically detected';$('weekAuto').textContent='Automatically detected';$('journalForm').querySelector('button[type=submit]').textContent='Save Journal Entry'}
+$('resetForm').onclick=()=>{if(confirm('Clear all fields in this form?'))clearForm()};
+function renderPreview(key){let id=key==='entry'?'entryPreview':'preview'+key;let imgs=currentImages[key]||retainedImages[key]||[];$(id).innerHTML=imgs.map((src,i)=>`<div class="preview"><img src="${src}"><span>Image ${i+1}</span></div>`).join('')}
+function fileToData(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+[...tfs,'entry'].forEach(k=>{let input=$(k==='entry'?'entryImages':'images'+k);input.addEventListener('change',async()=>{let files=[...input.files];let total=files.reduce((a,f)=>a+f.size,0);if(total>12*1024*1024){toast('Please keep each upload selection under 12 MB.');input.value='';return}try{currentImages[k]=await Promise.all(files.map(fileToData));renderPreview(k)}catch(e){toast('Could not read one of the images.')}})});
+function getVal(id){return $(id).value.trim()}
+$('journalForm').addEventListener('submit',e=>{e.preventDefault();let d=new Date(getVal('tradeDate')+'T12:00:00');let id=getVal('editId')||('T'+Date.now());let old=journals.find(x=>x.id===id)||{};let obj={id,date:getVal('tradeDate'),month:d.toLocaleString('en-US',{month:'long',year:'numeric'}),week:['1st','2nd','3rd','4th','5th'][weekOfMonth(d)-1],pair:getVal('pair'),direction:getVal('direction'),session:getVal('session'),candle:getVal('candle'),entryTf:getVal('entryTf'),rr:getVal('rr'),analysis:{},images:{},entryNotes:getVal('entryNotes'),result:getVal('result'),actualR:getVal('actualR'),exitDate:getVal('exitDate'),learning:getVal('learning'),mistakes:getVal('mistakes'),emotions:{before:getVal('emotionBefore'),entry:getVal('emotionEntry'),during:getVal('emotionDuring'),after:getVal('emotionAfter')},created:old.created||new Date().toISOString()};
+tfs.forEach(tf=>{obj.analysis[tf]=getVal('analysis'+tf);obj.images[tf]=currentImages[tf]??retainedImages[tf]??old.images?.[tf]??[]});obj.images.entry=currentImages.entry??retainedImages.entry??old.images?.entry??[];
+let idx=journals.findIndex(x=>x.id===id);if(idx>=0)journals[idx]=obj;else journals.unshift(obj);if(persist()){toast(idx>=0?'Journal updated':'Journal saved');clearForm();setPage('history')}});
+function dateFmt(s){if(!s)return'—';return new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function rowHtml(j){return `<tr><td>${dateFmt(j.date)}</td><td><b>${esc(j.pair)}</b></td><td><span class="pill ${j.direction.toLowerCase()}">${j.direction}</span></td><td>${esc(j.session||'—')}</td><td><span class="pill ${j.result==='TP'?'tp':j.result==='SL'?'sl':'be'}">${esc(j.result)}</span></td><td>${esc(j.rr||'—')}</td><td><button class="btn" onclick="viewJournal('${j.id}')">View</button></td></tr>`}
+function tableHtml(list){return list.length?`<table class="table"><thead><tr><th>Date</th><th>Pair</th><th>Direction</th><th>Session</th><th>Result</th><th>Planned RR</th><th>Review</th></tr></thead><tbody>${list.map(rowHtml).join('')}</tbody></table>`:`<div class="empty"><strong>No journal entries yet</strong>Your saved trades will appear here. Start by creating your first journal.</div>`}
+function renderDashboard(){$('statTrades').textContent=journals.length;let closed=journals.filter(j=>j.result==='TP'||j.result==='SL');$('statWin').textContent=closed.length?(closed.filter(j=>j.result==='TP').length/closed.length*100).toFixed(1)+'%':'—';$('statTP').textContent=journals.filter(j=>j.result==='TP').length;$('statSL').textContent=journals.filter(j=>j.result==='SL').length;$('recentWrap').innerHTML=tableHtml(journals.slice(0,6));let counts={};journals.forEach(j=>counts[j.month]=(counts[j.month]||0)+1);$('monthList').innerHTML=Object.entries(counts).slice(0,8).map(([m,n])=>`<span>${esc(m)} · ${n} ${n===1?'trade':'trades'}</span>`).join('')||'<span>No activity yet</span>'}
+function renderHistory(){let months=[...new Set(journals.map(j=>j.month))];$('filterMonth').innerHTML='<option value="">All months</option>'+months.map(m=>`<option>${esc(m)}</option>`).join('');filterHistory()}
+['searchText','filterPair','filterResult','filterMonth'].forEach(id=>$(id).addEventListener('input',filterHistory));
+function filterHistory(){if(!$('historyWrap'))return;let q=getVal('searchText').toLowerCase(),p=getVal('filterPair'),r=getVal('filterResult'),m=getVal('filterMonth');let list=journals.filter(j=>(!q||JSON.stringify(j).toLowerCase().includes(q))&&(!p||j.pair===p)&&(!r||j.result===r)&&(!m||j.month===m));$('historyWrap').innerHTML=tableHtml(list)}
+function viewJournal(id){let j=journals.find(x=>x.id===id);if(!j)return;let detail=$('journalDetail');detail.classList.add('open');let textSection=(title,text)=>text?`<div class="section-head"><h3>${title}</h3></div><div class="detail-content">${esc(text)}</div>`:'';let pics=(arr=[])=>arr.length?`<div class="detail-images">${arr.map(src=>`<img src="${src}" onclick="window.open(this.src,'_blank')">`).join('')}</div>`:'<span class="hint">No screenshots attached.</span>';detail.innerHTML=`<div class="detail-head"><div><div class="eyebrow">TRADE REVIEW</div><h3>${esc(j.pair)} · ${esc(j.direction)} · ${dateFmt(j.date)}</h3><span class="hint">${esc(j.month)} / ${esc(j.week)} week / ${esc(j.session)}</span></div><div class="top-actions"><button class="btn" onclick="editJournal('${j.id}')">Edit</button><button class="btn danger" onclick="deleteJournal('${j.id}')">Delete</button><button class="btn" onclick="closeDetail()">Close</button></div></div><div class="grid stats" style="margin-top:16px"><div class="card"><div class="stat-label">Outcome</div><div class="stat-value">${esc(j.result)}</div></div><div class="card"><div class="stat-label">Planned RR</div><div class="stat-value gold">${esc(j.rr||'—')}</div></div><div class="card"><div class="stat-label">Entry Candle</div><div class="stat-value" style="font-size:16px">${esc(j.candle||'—')}</div></div><div class="card"><div class="stat-label">Confirmation TF</div><div class="stat-value">${esc(j.entryTf||'—')}</div></div></div>${tfs.map(tf=>`<div class="section-head"><h3>${tf} Structure</h3></div>${textSection('',j.analysis?.[tf])}${pics(j.images?.[tf])}`).join('')}<div class="section-head"><h3>Entry Confirmation</h3></div>${textSection('',j.entryNotes)}${pics(j.images?.entry)}${textSection('Learning',j.learning)}${textSection('Mistakes',j.mistakes)}<div class="section-head"><h3>Trading Psychology</h3></div><div class="detail-content">Before: ${esc(j.emotions?.before||'—')}\\nDuring entry: ${esc(j.emotions?.entry||'—')}\\nRunning trade: ${esc(j.emotions?.during||'—')}\\nAfter exit: ${esc(j.emotions?.after||'—')}</div>`;detail.scrollIntoView({behavior:'smooth',block:'start'})}
+function closeDetail(){$('journalDetail').classList.remove('open')}
+function deleteJournal(id){if(!confirm('Permanently delete this journal entry from this browser?'))return;journals=journals.filter(x=>x.id!==id);persist();closeDetail();renderHistory();renderDashboard();toast('Journal deleted')}
+function editJournal(id){let j=journals.find(x=>x.id===id);if(!j)return;closeDetail();clearForm();$('editId').value=j.id;['tradeDate','pair','direction','session','candle','entryTf','rr','entryNotes','result','actualR','exitDate','learning','mistakes'].forEach(k=>$(k).value=j[k]||'');$('emotionBefore').value=j.emotions?.before||'';$('emotionEntry').value=j.emotions?.entry||'';$('emotionDuring').value=j.emotions?.during||'';$('emotionAfter').value=j.emotions?.after||'';tfs.forEach(tf=>{$('analysis'+tf).value=j.analysis?.[tf]||'';retainedImages[tf]=j.images?.[tf]||[];renderPreview(tf)});retainedImages.entry=j.images?.entry||[];renderPreview('entry');updateDate();$('journalForm').querySelector('button[type=submit]').textContent='Update Journal Entry';setPage('new')}
+function renderAnalytics(){let tp=journals.filter(j=>j.result==='TP').length,sl=journals.filter(j=>j.result==='SL').length,be=journals.filter(j=>j.result==='Breakeven').length,closed=tp+sl;let vals=journals.filter(j=>j.actualR!==''&&j.actualR!==null&&j.actualR!==undefined).map(j=>Number(j.actualR)).filter(Number.isFinite);let net=vals.reduce((a,b)=>a+b,0);let rr=journals.map(j=>{let m=(j.rr||'').match(/1\s*:\s*([\d.]+)/);return m?Number(m[1]):null}).filter(x=>x!==null);$('aClosed').textContent=closed;$('aBE').textContent=be;$('aNet').textContent=net.toFixed(2)+'R';$('aRR').textContent=rr.length?(rr.reduce((a,b)=>a+b,0)/rr.length).toFixed(2)+'R':'—';$('resultBreakdown').innerHTML=[['Take Profit',tp],['Stop Loss',sl],['Breakeven',be]].map(([n,v])=>`<span>${n} · ${v}</span>`).join('')||'No data'}
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Swing Trading Journal',version:1,exported:new Date().toISOString(),journals},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='swing-trading-journal-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+let importBtn=document.createElement('button');importBtn.className='btn';importBtn.textContent='Import Backup';importBtn.onclick=()=>{let f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{let data=JSON.parse(await f.files[0].text());let incoming=Array.isArray(data)?data:data.journals;if(!Array.isArray(incoming))throw Error();if(!confirm(`Import ${incoming.length} entries? Existing entries with matching IDs will be replaced.`))return;let map=new Map(journals.map(j=>[j.id,j]));incoming.forEach(j=>map.set(j.id,j));journals=[...map.values()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(persist()){renderDashboard();toast('Backup imported')}}catch(e){toast('Invalid backup file')}};f.click()};$('topbar');document.querySelector('.top-actions').insertBefore(importBtn,$('newTop'));
+$('tradeDate').value=new Date().toISOString().slice(0,10);updateDate();renderDashboard();
+</script>
+</body>
+</html>
